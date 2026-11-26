@@ -1,0 +1,125 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ profile.full_name|default:"Rahmatullayev" }}{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}{{ profile.role|default:'Software Engineer & Backend Developer' }}{% endblock %}">
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="{% url 'core:home' %}" class="text-xl font-bold tracking-tight text-brand-600 dark:text-brand-500">
+                {{ profile.full_name|default:"Rahmatullayev" }}
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+                <a href="{% url 'core:home' %}" class="hover:text-brand-600 dark:hover:text-brand-500 transition">{% trans "Bosh sahifa" %}</a>
+                <a href="{% url 'portfolio:list' %}" class="hover:text-brand-600 dark:hover:text-brand-500 transition">{% trans "Portfolio" %}</a>
+                <a href="{% url 'blog:list' %}" class="hover:text-brand-600 dark:hover:text-brand-500 transition">{% trans "Blog" %}</a>
+                <a href="{% url 'core:about' %}" class="hover:text-brand-600 dark:hover:text-brand-500 transition">{% trans "Men haqimda" %}</a>
+                <a href="{% url 'contact:contact' %}" class="px-4 py-2 rounded-lg bg-brand-600 text-white hover:bg-brand-700 transition">{% trans "Aloqa" %}</a>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex items-center gap-2">
+                <form action="{% url 'set_language' %}" method="post" class="flex items-center bg-slate-100 dark:bg-slate-900 rounded-lg p-0.5 text-xs font-semibold">
+                    {% csrf_token %}
+                    <input name="next" type="hidden" value="{{ request.get_full_path|slice:'3:' }}">
+                    {% get_current_language as CURRENT_LANG %}
+                    {% for code, label in LANGUAGES %}
+                        <button type="submit" name="language" value="{{ code }}"
+                            class="px-2 py-1 rounded-md uppercase transition {% if CURRENT_LANG == code %}bg-white dark:bg-slate-800 text-brand-600 shadow-sm{% else %}text-slate-500 hover:text-slate-900 dark:hover:text-white{% endif %}">
+                            {{ code }}
+                        </button>
+                    {% endfor %}
+                </form>
+
+                <button id="theme-toggle" type="button" aria-label="Toggle theme"
+                    class="p-2 rounded-lg bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+                    <span class="dark:hidden">🌙</span>
+                    <span class="hidden dark:inline">☀️</span>
+                </button>
+
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg bg-slate-100 dark:bg-slate-900">
+                    ☰
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 px-4 py-3 space-y-2 text-sm font-medium bg-white dark:bg-slate-950">
+            <a href="{% url 'core:home' %}" class="block py-1.5">{% trans "Bosh sahifa" %}</a>
+            <a href="{% url 'portfolio:list' %}" class="block py-1.5">{% trans "Portfolio" %}</a>
+            <a href="{% url 'blog:list' %}" class="block py-1.5">{% trans "Blog" %}</a>
+            <a href="{% url 'core:about' %}" class="block py-1.5">{% trans "Men haqimda" %}</a>
+            <a href="{% url 'contact:contact' %}" class="block py-1.5 text-brand-600">{% trans "Aloqa" %}</a>
+        </div>
+    </header>
+
+    <!-- Flash Messages -->
+    {% if messages %}
+        <div class="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 mt-4 space-y-2">
+            {% for message in messages %}
+                <div class="p-4 rounded-xl border {% if message.tags == 'success' %}bg-emerald-50 border-emerald-200 text-emerald-800 dark:bg-emerald-950/50 dark:border-emerald-800 dark:text-emerald-200{% else %}bg-slate-100 border-slate-200 text-slate-800 dark:bg-slate-900 dark:border-slate-800{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-8 text-sm text-slate-500 dark:text-slate-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; {% now "Y" %} {{ profile.full_name|default:"Rahmatullayev" }}. {% trans "Barcha huquqlar himoyalangan." %}</p>
+            <div class="flex items-center gap-4">
+                {% if profile.github_url %}<a href="{{ profile.github_url }}" target="_blank" rel="noopener" class="hover:text-brand-600">GitHub</a>{% endif %}
+                {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener" class="hover:text-brand-600">LinkedIn</a>{% endif %}
+                {% if profile.telegram_url %}<a href="{{ profile.telegram_url }}" target="_blank" rel="noopener" class="hover:text-brand-600">Telegram</a>{% endif %}
+                {% if profile.email %}<a href="mailto:{{ profile.email }}" class="hover:text-brand-600">Email</a>{% endif %}
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('theme-toggle')?.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+        document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+            document.getElementById('mobile-menu')?.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Blog" %} — {{ profile.full_name|default:"Rahmatullayev" }}{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <h1 class="text-3xl font-extrabold">{% trans "Blog" %}</h1>
+        <form method="get" class="flex gap-2">
+            {% if active_tag %}<input type="hidden" name="tag" value="{{ active_tag.slug }}">{% endif %}
+            <input type="text" name="q" value="{{ query }}" placeholder="{% trans 'Qidirish...' %}"
+                class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition">
+                {% trans "Izlash" %}
+            </button>
+        </form>
+    </div>
+
+    {% if tags %}
+    <div class="flex flex-wrap gap-2">
+        <a href="{% url 'blog:list' %}"
+            class="px-3 py-1 rounded-lg text-xs font-semibold {% if not active_tag %}bg-brand-600 text-white{% else %}bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800{% endif %}">
+            {% trans "Barchasi" %}
+        </a>
+        {% for tag in tags %}
+            <a href="?tag={{ tag.slug }}{% if query %}&q={{ query }}{% endif %}"
+                class="px-3 py-1 rounded-lg text-xs font-semibold {% if active_tag.pk == tag.pk %}bg-brand-600 text-white{% else %}bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800{% endif %}">
+                #{{ tag.name }}
+            </a>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if page_obj.object_list %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for post in page_obj %}
+                <a href="{% url 'blog:detail' post.slug %}" class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden hover:border-brand-500 transition shadow-sm flex flex-col justify-between">
+                    <div>
+                        {% if post.cover_image %}
+                            <img src="{{ post.cover_image.url }}" alt="{{ post.title }}" class="w-full h-44 object-cover">
+                        {% endif %}
+                        <div class="p-6 space-y-2">
+                            <div class="flex items-center justify-between text-xs text-slate-400">
+                                <span>{{ post.published_at|date:"d.m.Y" }}</span>
+                                <span>👁 {{ post.views_count }}</span>
+                            </div>
+                            <h2 class="text-xl font-bold group-hover:text-brand-600 transition">{{ post.title }}</h2>
+                            {% if post.excerpt %}<p class="text-sm text-slate-600 dark:text-slate-400">{{ post.excerpt }}</p>{% endif %}
+                        </div>
+                    </div>
+                    <div class="px-6 pb-5 flex flex-wrap gap-1.5">
+                        {% for tag in post.tags.all %}
+                            <span class="px-2 py-0.5 rounded text-xs bg-slate-100 dark:bg-slate-800">#{{ tag.name }}</span>
+                        {% endfor %}
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+
+        {% if page_obj.has_other_pages %}
+        <div class="flex justify-center gap-2 pt-4">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}{% if active_tag %}&tag={{ active_tag.slug }}{% endif %}{% if query %}&q={{ query }}{% endif %}"
+                    class="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-sm">&larr; {% trans "Oldingi" %}</a>
+            {% endif %}
+            <span class="px-4 py-2 text-sm text-slate-500">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}{% if active_tag %}&tag={{ active_tag.slug }}{% endif %}{% if query %}&q={{ query }}{% endif %}"
+                    class="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-sm">{% trans "Keyingi" %} &rarr;</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    {% else %}
+        <p class="text-slate-500">{% trans "Maqolalar topilmadi." %}</p>
+    {% endif %}
+</div>
+{% endblock %}

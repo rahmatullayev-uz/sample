@@ -1,0 +1,124 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Bosh sahifa"
+msgstr "Home"
+
+msgid "Portfolio"
+msgstr "Portfolio"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Men haqimda"
+msgstr "About"
+
+msgid "Aloqa"
+msgstr "Contact"
+
+msgid "Barcha huquqlar himoyalangan."
+msgstr "All rights reserved."
+
+msgid "Salom, men"
+msgstr "Hi, I'm"
+
+msgid "Python, Django, PostgreSQL va Docker yordamida ishonchli va tezkor veb-tizimlar yarataman."
+msgstr "I build reliable and fast web systems using Python, Django, PostgreSQL, and Docker."
+
+msgid "Loyihalarni ko'rish"
+msgstr "View Projects"
+
+msgid "Bog'lanish"
+msgstr "Get in Touch"
+
+msgid "Texnologiyalar"
+msgstr "Technologies"
+
+msgid "Barchasi"
+msgstr "All"
+
+msgid "Tanlangan loyihalar"
+msgstr "Featured Projects"
+
+msgid "Hozircha loyihalar qo'shilmagan."
+msgstr "No projects added yet."
+
+msgid "So'nggi maqolalar"
+msgstr "Latest Articles"
+
+msgid "O'qish"
+msgstr "Read"
+
+msgid "Hozircha maqolalar yo'q."
+msgstr "No articles yet."
+
+msgid "O'zingiz haqingizda ma'lumotni admin paneldan qo'shishingiz mumkin."
+msgstr "You can add your bio from the admin panel."
+
+msgid "Rezyumeni yuklab olish (PDF)"
+msgstr "Download Resume (PDF)"
+
+msgid "Ko'nikmalar"
+msgstr "Skills"
+
+msgid "Ish tajribasi"
+msgstr "Work Experience"
+
+msgid "Hozirgacha"
+msgstr "Present"
+
+msgid "Ta'lim"
+msgstr "Education"
+
+msgid "Batafsil"
+msgstr "Details"
+
+msgid "Hozircha loyihalar topilmadi."
+msgstr "No projects found."
+
+msgid "Portfolioga qaytish"
+msgstr "Back to Portfolio"
+
+msgid "Live Demo"
+msgstr "Live Demo"
+
+msgid "Qidirish..."
+msgstr "Search..."
+
+msgid "Izlash"
+msgstr "Search"
+
+msgid "Oldingi"
+msgstr "Previous"
+
+msgid "Keyingi"
+msgstr "Next"
+
+msgid "Maqolalar topilmadi."
+msgstr "No articles found."
+
+msgid "Blogga qaytish"
+msgstr "Back to Blog"
+
+msgid "Loyiha, hamkorlik yoki savollaringiz bo'lsa, menga xabar yuboring."
+msgstr "If you have a project, collaboration, or question, send me a message."
+
+msgid "Ismingiz"
+msgstr "Your Name"
+
+msgid "Email manzilingiz"
+msgstr "Your Email"
+
+msgid "Mavzu"
+msgstr "Subject"
+
+msgid "Xabar"
+msgstr "Message"
+
+msgid "Xabar yuborish"
+msgstr "Send Message"
+
+msgid "Xabaringiz muvaffaqiyatli yuborildi! Tez orada javob beraman."
+msgstr "Your message has been sent successfully! I will reply soon."

@@ -1,0 +1,124 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+
+msgid "Bosh sahifa"
+msgstr "Главная"
+
+msgid "Portfolio"
+msgstr "Портфолио"
+
+msgid "Blog"
+msgstr "Блог"
+
+msgid "Men haqimda"
+msgstr "Обо мне"
+
+msgid "Aloqa"
+msgstr "Контакты"
+
+msgid "Barcha huquqlar himoyalangan."
+msgstr "Все права защищены."
+
+msgid "Salom, men"
+msgstr "Привет, я"
+
+msgid "Python, Django, PostgreSQL va Docker yordamida ishonchli va tezkor veb-tizimlar yarataman."
+msgstr "Я создаю надёжные и быстрые веб-системы на Python, Django, PostgreSQL и Docker."
+
+msgid "Loyihalarni ko'rish"
+msgstr "Смотреть проекты"
+
+msgid "Bog'lanish"
+msgstr "Связаться"
+
+msgid "Texnologiyalar"
+msgstr "Технологии"
+
+msgid "Barchasi"
+msgstr "Все"
+
+msgid "Tanlangan loyihalar"
+msgstr "Избранные проекты"
+
+msgid "Hozircha loyihalar qo'shilmagan."
+msgstr "Проекты пока не добавлены."
+
+msgid "So'nggi maqolalar"
+msgstr "Последние статьи"
+
+msgid "O'qish"
+msgstr "Читать"
+
+msgid "Hozircha maqolalar yo'q."
+msgstr "Статей пока нет."
+
+msgid "O'zingiz haqingizda ma'lumotni admin paneldan qo'shishingiz mumkin."
+msgstr "Вы можете добавить информацию о себе через админ-панель."
+
+msgid "Rezyumeni yuklab olish (PDF)"
+msgstr "Скачать резюме (PDF)"
+
+msgid "Ko'nikmalar"
+msgstr "Навыки"
+
+msgid "Ish tajribasi"
+msgstr "Опыт работы"
+
+msgid "Hozirgacha"
+msgstr "По настоящее время"
+
+msgid "Ta'lim"
+msgstr "Образование"
+
+msgid "Batafsil"
+msgstr "Подробнее"
+
+msgid "Hozircha loyihalar topilmadi."
+msgstr "Проекты не найдены."
+
+msgid "Portfolioga qaytish"
+msgstr "Назад к портфолио"
+
+msgid "Live Demo"
+msgstr "Демо"
+
+msgid "Qidirish..."
+msgstr "Поиск..."
+
+msgid "Izlash"
+msgstr "Найти"
+
+msgid "Oldingi"
+msgstr "Назад"
+
+msgid "Keyingi"
+msgstr "Вперёд"
+
+msgid "Maqolalar topilmadi."
+msgstr "Статьи не найдены."
+
+msgid "Blogga qaytish"
+msgstr "Назад в блог"
+
+msgid "Loyiha, hamkorlik yoki savollaringiz bo'lsa, menga xabar yuboring."
+msgstr "Если у вас есть проект, предложение о сотрудничестве или вопрос, напишите мне."
+
+msgid "Ismingiz"
+msgstr "Ваше имя"
+
+msgid "Email manzilingiz"
+msgstr "Ваш Email"
+
+msgid "Mavzu"
+msgstr "Тема"
+
+msgid "Xabar"
+msgstr "Сообщение"
+
+msgid "Xabar yuborish"
+msgstr "Отправить сообщение"
+
+msgid "Xabaringiz muvaffaqiyatli yuborildi! Tez orada javob beraman."
+msgstr "Ваше сообщение успешно отправлено! Скоро отвечу."

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Aloqa" %} — {{ profile.full_name|default:"Rahmatullayev" }}{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-5 gap-10">
+    <div class="md:col-span-2 space-y-5">
+        <h1 class="text-3xl font-extrabold">{% trans "Aloqa" %}</h1>
+        <p class="text-slate-600 dark:text-slate-400">
+            {% trans "Loyiha, hamkorlik yoki savollaringiz bo'lsa, menga xabar yuboring." %}
+        </p>
+        <div class="space-y-3 text-sm">
+            {% if profile.email %}
+                <p>📧 <a href="mailto:{{ profile.email }}" class="text-brand-600 hover:underline">{{ profile.email }}</a></p>
+            {% endif %}
+            {% if profile.telegram_url %}
+                <p>✈️ <a href="{{ profile.telegram_url }}" target="_blank" rel="noopener" class="text-brand-600 hover:underline">Telegram</a></p>
+            {% endif %}
+            {% if profile.github_url %}
+                <p>💻 <a href="{{ profile.github_url }}" target="_blank" rel="noopener" class="text-brand-600 hover:underline">GitHub</a></p>
+            {% endif %}
+            {% if profile.linkedin_url %}
+                <p>💼 <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener" class="text-brand-600 hover:underline">LinkedIn</a></p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="md:col-span-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+            {% for field in form %}
+                <div>
+                    <label for="{{ field.id_for_label }}" class="block text-sm font-semibold mb-1.5">{{ field.label }}</label>
+                    {% if field.field.widget.input_type == None %}
+                        <textarea name="{{ field.name }}" id="{{ field.id_for_label }}" rows="5" required
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-brand-500">{{ field.value|default:'' }}</textarea>
+                    {% else %}
+                        <input type="{{ field.field.widget.input_type }}" name="{{ field.name }}" id="{{ field.id_for_label }}"
+                            value="{{ field.value|default:'' }}" required
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    {% endif %}
+                    {% if field.errors %}
+                        <p class="text-xs text-red-500 mt-1">{{ field.errors.0 }}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 text-white font-semibold hover:bg-brand-700 transition">
+                {% trans "Xabar yuborish" %}
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
